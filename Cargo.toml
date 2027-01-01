@@ -1,0 +1,29 @@
+[package]
+name = "license-activation-polar"
+version = "0.1.0"
+categories = ["api-bindings", "authentication"]
+edition = "2024"
+include = ["/src/**", "/README.md", "/LICENSE"]
+keywords = ["polar", "license", "license-key", "activation", "licensing"]
+license = "MIT"
+publish = ["crates-io"]
+repository = "https://github.com/naviapps/license-activation-polar"
+rust-version = "1.88"
+description = "Activate, validate and deactivate Polar license keys with the license-activation crate"
+
+[dependencies]
+bytes = "1.9"
+http-body = "1"
+license-activation = "0.1.0"
+reqwest = { version = "0.13.5", default-features = false, features = [
+  "native-tls",
+  "system-proxy",
+] }
+serde = { version = "1.0.220", features = ["derive"] }
+serde_json = "1.0.116"
+time = { version = "0.3.47", default-features = false, features = ["serde-well-known"] }
+tokio = { version = "1.44", features = ["macros", "time"] }
+zeroize = { version = "1.8", features = ["serde"] }
+
+[dev-dependencies]
+tokio = { version = "1.44", features = ["rt", "test-util"] }
